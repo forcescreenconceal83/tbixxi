@@ -1,0 +1,24 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+services:
+  card-hub:
+    build: .
+    image: allornothing/card-hub:latest
+    container_name: card-hub
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/data
+    environment:
+      - PORT=8080
+      - DATA_DIR=/data
+      # First account on a new install; claim it with the setup code from `docker compose logs`.
+      - AUTH_USERNAME=aon0829
+      # Reverse proxies whose X-Forwarded-* headers are believed (IPs or CIDRs). Empty: none.
+      - TRUSTED_PROXIES=
+      # Optional single sign-on (OpenID Connect): off while these are empty. See the README.
+      - OIDC_ISSUER=
+      - OIDC_CLIENT_ID=
+      - OIDC_CLIENT_SECRET=
+      - OIDC_REDIRECT_URL=
+      - OIDC_PROVIDER_2FA=

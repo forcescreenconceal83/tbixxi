@@ -1,0 +1,8 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+node_modules
+client/node_modules
+server/node_modules
+client/dist
+data
+*.log
+.git

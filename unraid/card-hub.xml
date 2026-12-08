@@ -1,0 +1,131 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Card-Hub</Name>
+  <Repository>allornothing/card-hub:latest</Repository>
+  <Registry>https://hub.docker.com/r/allornothing/card-hub</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/aon082910/card-hub/issues</Support>
+  <Project>https://github.com/aon082910/card-hub</Project>
+  <TemplateURL>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/Card-Hub/card-hub.xml</TemplateURL>
+  <ReadMe>https://raw.githubusercontent.com/aon082910/card-hub/master/README.md</ReadMe>
+  <Icon>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/Card-Hub/icon.png</Icon>
+  <WebUI>http://[IP]:[PORT:8080]/</WebUI>
+  <Overview>
+Self-hosted trading card / sports card collection manager, modeled after Ludex.
+Collection tracking (sports and TCG), grading submission tracking with a profit-
+potential ROI calculator, consignment tracking, want lists with shareable public
+links, decks/binders, a trade ledger, and sales/profit reporting -- all backed by
+a local SQLite database, no cloud account required. Scan cards with a USB webcam
+or your phone's browser camera, with barcode/QR scanning for cert numbers and
+on-device OCR text extraction. Live card lookup and pricing for Pokemon (TCGdex),
+Yu-Gi-Oh (YGOPRODeck), and Magic: The Gathering (Scryfall) -- all free, keyless,
+and wired up out of the box. Export your collection to Excel, CSV, or PDF
+(including a photo catalog and printable QR label sheets) for use elsewhere, or
+import from another app's CSV/Excel export with your own column mapping.
+  </Overview>
+  <Category>Tools:</Category>
+  <ExtraSearchTerms>trading cards sports cards tcg pokemon yugioh magic the gathering collection inventory grading psa bgs cgc ludex collx slabfy tcdb manabox</ExtraSearchTerms>
+  <Requires/>
+  <Changes>
+### 3.2.0 (2026-12-21)
+Sign-in module updated to AoN Sign-In 2.1.0. The second step and single
+sign-on keep working with your existing data (same key file totp.key, same
+stored format). New: 50 failed sign-ins from one address in 15 minutes block
+that address for every username. If a Cloudflare tunnel or proxy is in front of
+Card-Hub, set TRUSTED_PROXIES to its address, or one visitor's failed tries
+can block everyone for 15 minutes. Also new: a restyled web UI (search header,
+card grid with filters, product-style card page). Back up appdata before updating.
+### 3.1.0 (2026-12-20)
+Sign-in on AoN Sign-In 2.0.1. Optional second login step with an
+authenticator app and 10 backup codes (shown once); the secret is stored
+encrypted with the key file totp.key in your appdata folder. Back up appdata
+before updating and keep totp.key with the database. Optional single sign-on
+(OpenID Connect, for example Authelia): five new advanced fields, empty by
+default, so it stays off. The admin links it by hand in Settings.
+### 3.0.2 (2026-12-20)
+Sign-in module updated to AoN Sign-In 1.0.2. Behind a trusted proxy, a
+request that carries forwarding headers but no usable X-Forwarded-For is no
+longer treated as coming from the local network. This only matters when
+TRUSTED_PROXIES is set. Nothing to do when you update.
+### 3.0.1 (2026-12-20)
+At start the container now gives every file in your appdata folder to the
+PUID/PGID user (default 99:100), not only the folder itself. Files left owned
+by root by versions before 2.2.0 are fixed on the first start; nothing else is
+needed. The build pipeline moved to current GitHub Actions versions.
+### 3.0.0 (2026-12-20)
+New sign-in (AoN Sign-In 1.0.1). Back up your appdata folder before you update:
+passwords move to a new format at each sign-in, so 2.2.0 cannot read them again.
+There is no admin/admin account any more. A new install creates the account set
+by AUTH_USERNAME (default aon0829) with no password; the container log prints a
+setup code, and you choose the password on the sign-in page from your local
+network. An existing account whose password is still "admin" is cleared and set
+up the same way; other accounts keep their passwords. Everyone signs in once
+more after the update. Self-registration is now off until an admin turns it on
+in Settings. New passwords need at least 12 characters. A forgotten password is
+reset with: docker exec Card-Hub node src/cli.js reset-password USERNAME
+SESSION_SECRET is no longer used. New optional setting TRUSTED_PROXIES (leave
+it empty behind Cloudflare Access). Existing API keys keep working; new keys are
+shown only once. Needs Node 22 (in the image).
+### 2.2.0 (2026-12-19)
+The container no longer runs the app as root. It starts as root only to give
+/data to the PUID/PGID user (default 99:100, the Unraid default), then runs
+Card-Hub as that user. On the first start after this update, your appdata
+folder changes owner to 99:100; nothing else is needed. Adds a container
+health check, and the test suite now runs on every change.
+### 2.1.3 (2026-12-04)
+Better card search when adding cards. Type a Pokemon name with its card number
+(for example "charizard 4" or "pikachu #25") to narrow the results. If a search
+finds more than 31 cards, Card-Hub says so and asks you to narrow it. After you
+add a card, "Add Another" starts the next one in the same game. Adding a card you
+already own now asks whether to raise its quantity, add it as a variant or add it
+as a separate card. The login page now tells a wrong password apart from a server
+that can't be reached. The app loads fresh files after each update instead of an
+old cached copy. Thanks to bradsk88 for these changes.
+### 2.1.2 (2026-12-03)
+Security update. Importing an image from a URL now only reaches public internet
+addresses, and uploads must be JPEG, PNG, WebP or GIF. Webhook, eBay and OCR
+settings and the audit log are now admin only. New passwords need at least 8
+characters, and accounts still on the default or an admin-set password must
+change it at sign-in. Failed logins are rate limited. Session Secret is now
+optional: if it is empty or a placeholder, Card-Hub makes its own and keeps it
+in /data, so everyone signs in again once after this update.
+### 1.0.0
+Initial release. Collection management, camera/barcode scanning, OCR text extraction,
+live Pokemon/Yu-Gi-Oh/Magic card lookup and pricing, grading submission tracker with
+ROI calculator, consignment tracking, want lists with public share links, decks/
+binders, trade ledger, sales and profit reporting, Excel/CSV/PDF export and import,
+multi-user login with an admin API Keys panel, and a multi-language UI (English/
+Spanish/French).
+  </Changes>
+  <Date>2026-12-20</Date>
+  <License>MIT</License>
+  <MinVer>6.9</MinVer>
+
+  <ExtraParams/>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+
+  <Config Name="WebUI Port" Target="8080" Default="8080" Mode="tcp" Description="Web interface port" Type="Port" Display="always" Required="true" Mask="false">8080</Config>
+
+  <Config Name="App Data" Target="/data" Default="/mnt/user/appdata/card-hub" Mode="rw" Description="SQLite database and card images." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/card-hub</Config>
+
+  <Config Name="Username" Target="AUTH_USERNAME" Default="aon0829" Mode="" Description="Name of the first account on a new install. Claim it with the setup code shown in the container log (Docker > Card-Hub > Logs). Ignored once accounts exist." Type="Variable" Display="always" Required="false" Mask="false">aon0829</Config>
+
+  <Config Name="Single sign-on issuer" Target="OIDC_ISSUER" Default="" Mode="" Description="Optional single sign-on (OpenID Connect), off while empty. Provider address, for example https://authelia.aonserver.com. Also set the client ID, client secret and redirect URL. See the README." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+
+  <Config Name="Single sign-on client ID" Target="OIDC_CLIENT_ID" Default="" Mode="" Description="Card-Hub's client ID at the single sign-on provider." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+
+  <Config Name="Single sign-on client secret" Target="OIDC_CLIENT_SECRET" Default="" Mode="" Description="Card-Hub's client secret at the single sign-on provider. Enter it yourself." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+
+  <Config Name="Single sign-on redirect URL" Target="OIDC_REDIRECT_URL" Default="" Mode="" Description="The callback address registered at the provider: https://(Card-Hub address)/api/auth/oidc/callback" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+
+  <Config Name="Provider asks for the second factor" Target="OIDC_PROVIDER_2FA" Default="" Mode="" Description="Set to 1 only when Card-Hub's client at the provider requires the provider's second factor (Authelia: authorization_policy two_factor). Then the admin's single sign-on skips Card-Hub's own second step. Empty (off) by default." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+
+  <Config Name="Trusted Proxies" Target="TRUSTED_PROXIES" Default="" Mode="" Description="Optional. IPs or CIDRs (comma separated) of reverse proxies whose X-Forwarded-For and similar headers Card-Hub believes. Set it when a Cloudflare tunnel or reverse proxy is in front of Card-Hub: since AoN Sign-In 2.1.0, 50 failed sign-ins from one address in 15 minutes block that address for every user, and without it every visitor has the proxy's address. Leave empty only for direct access. To find the proxy's address, sign in once through it and read client= on the sign-in ok line in the container log." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+</Container>
